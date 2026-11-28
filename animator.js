@@ -268,6 +268,9 @@ export let Animator = class {
       prevIcon = icon;
     });
 
+    // icons added this frame have no position until they are allocated
+    if (animateIcons.some((icon) => !icon._fixedPosition)) return;
+
     let noAnimation = !dock.extension.animate_icons_unmute;
     if (dock._dragging) {
       noAnimation = true;

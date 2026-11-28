@@ -80,7 +80,8 @@ export let Dock = GObject.registerClass(
 
       // for blur-my-shell
       this._slider = {
-        // connect: () => false,
+        connect: () => 0,
+        disconnect: () => {},
         get_child: () => {
           return this;
         },
@@ -1572,7 +1573,11 @@ export let Dock = GObject.registerClass(
         this._needsLayout = true;
       }
 
-      this._snapToContainerEdge(this, this.dash, true);
+      // child-added fires while createDash() is still building an off-stage
+      // dash; measuring it then is an St-CRITICAL on GNOME 51. relayout() snaps.
+      if (this.dash.get_stage()) {
+        this._snapToContainerEdge(this, this.dash, true);
+      }
 
       // if (caller) {
       //   console.log(`animation triggered by ${caller}`);
